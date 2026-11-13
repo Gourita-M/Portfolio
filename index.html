@@ -127,123 +127,95 @@
             color: #acedff !important;
             border-bottom: 1px solid #acedff;
         }
+        body {
+            isolation: isolate;
+        }
+        .ambient-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 50% 35%, rgba(173, 198, 255, 0.035), transparent 42%),
+                radial-gradient(circle, rgba(216, 226, 255, 0.2) 0.7px, transparent 1px);
+            background-size: auto, 48px 48px;
+            mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.7) 55%, transparent 100%);
+        }
+        .ambient-backdrop::before,
+        .ambient-backdrop::after {
+            position: absolute;
+            width: min(58vw, 760px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            content: "";
+            filter: blur(80px);
+            opacity: 0.22;
+            will-change: transform;
+        }
+        .ambient-backdrop::before {
+            top: -25%;
+            left: -12%;
+            background: radial-gradient(circle, rgba(86, 125, 219, 0.75), rgba(86, 125, 219, 0) 68%);
+            animation: ambient-drift-one 30s ease-in-out infinite alternate;
+        }
+        .ambient-backdrop::after {
+            top: 16%;
+            right: -20%;
+            background: radial-gradient(circle, rgba(76, 215, 246, 0.5), rgba(76, 215, 246, 0) 68%);
+            animation: ambient-drift-two 36s ease-in-out infinite alternate;
+        }
+        .hero-ambient {
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 50% 42%, rgba(18, 19, 23, 0.04), rgba(18, 19, 23, 0.45) 72%),
+                radial-gradient(ellipse at 26% 50%, rgba(76, 215, 246, 0.13), transparent 48%),
+                radial-gradient(ellipse at 76% 42%, rgba(173, 198, 255, 0.17), transparent 48%);
+        }
+        .hero-ambient::before,
+        .hero-ambient::after {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: min(72vw, 900px);
+            aspect-ratio: 1;
+            border: 1px solid rgba(173, 198, 255, 0.08);
+            border-radius: 50%;
+            content: "";
+            transform: translate(-50%, -50%);
+            animation: hero-orbit 36s linear infinite;
+        }
+        .hero-ambient::after {
+            width: min(55vw, 680px);
+            border-color: rgba(76, 215, 246, 0.1);
+            animation-duration: 28s;
+            animation-direction: reverse;
+        }
+        @keyframes ambient-drift-one {
+            from { transform: translate3d(0, 0, 0) scale(0.9); }
+            to { transform: translate3d(18vw, 20vh, 0) scale(1.15); }
+        }
+        @keyframes ambient-drift-two {
+            from { transform: translate3d(0, 0, 0) scale(0.85); }
+            to { transform: translate3d(-18vw, 22vh, 0) scale(1.18); }
+        }
+        @keyframes hero-orbit {
+            from { rotate: 0deg; }
+            to { rotate: 360deg; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-backdrop::before,
+            .ambient-backdrop::after,
+            .hero-ambient::before,
+            .hero-ambient::after {
+                animation: none;
+            }
+        }
     </style>
 </head>
 <body class="bg-background text-on-surface selection:bg-tertiary/30 selection:text-tertiary">
-<!-- Global Background Shader -->
-<!-- STITCH_THREEJS_START:ANIMATION_1 class="fixed inset-0 w-full h-full -z-10" -->
-<div class="fixed inset-0 w-full h-full -z-10" style="display:block;">
-<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
-<div id="threejs-container-ANIMATION_1" style="width:100%;height:100%"></div>
-<script>
-(function() {
-  const container = document.getElementById('threejs-container-ANIMATION_1');
-  const devicePixelRatio = window.devicePixelRatio || 1;
-  const width = container.clientWidth || window.innerWidth;
-const height = container.clientHeight || window.innerHeight;
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
-camera.position.z = 5;
-
-const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-renderer.setSize(width, height);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-container.appendChild(renderer.domElement);
-
-// Create a complex "Ethereal Tech" Node Group
-const group = new THREE.Group();
-scene.add(group);
-
-const material = new THREE.MeshPhongMaterial({
-    color: 0xadc6ff,
-    transparent: true,
-    opacity: 0.8,
-    shininess: 100,
-    specular: 0xffffff
-});
-
-// Main central sphere
-const geometry = new THREE.IcosahedronGeometry(1.5, 2);
-const mesh = new THREE.Mesh(geometry, material);
-group.add(mesh);
-
-// Outer wireframe shell
-const shellGeo = new THREE.IcosahedronGeometry(2, 1);
-const wireframe = new THREE.Mesh(shellGeo, new THREE.MeshBasicMaterial({
-    color: 0x4cd7f6,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.2
-}));
-group.add(wireframe);
-
-// Floating particles
-const particlesGeo = new THREE.BufferGeometry();
-const particlesCount = 1000;
-const posArray = new Float32Array(particlesCount * 3);
-
-for(let i = 0; i < particlesCount * 3; i++) {
-    posArray[i] = (Math.random() - 0.5) * 10;
-}
-particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-const particlesMaterial = new THREE.PointsMaterial({
-    size: 0.015,
-    color: 0xffffff,
-    transparent: true,
-    opacity: 0.5
-});
-const particlesMesh = new THREE.Points(particlesGeo, particlesMaterial);
-scene.add(particlesMesh);
-
-// Lights
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-scene.add(ambientLight);
-
-const pointLight = new THREE.PointLight(0xd0bcff, 2);
-pointLight.position.set(5, 5, 5);
-scene.add(pointLight);
-
-const pointLight2 = new THREE.PointLight(0x4cd7f6, 2);
-pointLight2.position.set(-5, -5, 5);
-scene.add(pointLight2);
-
-// Mouse interaction
-let mouseX = 0;
-let mouseY = 0;
-window.addEventListener('mousemove', (event) => {
-    mouseX = (event.clientX / window.innerWidth - 0.5) * 0.5;
-    mouseY = (event.clientY / window.innerHeight - 0.5) * 0.5;
-});
-
-const animate = () => {
-    requestAnimationFrame(animate);
-    
-    group.rotation.y += 0.005;
-    group.rotation.x += 0.002;
-    
-    particlesMesh.rotation.y += 0.001;
-    
-    // Smooth target rotation based on mouse
-    group.rotation.y += (mouseX - group.rotation.y) * 0.05;
-    group.rotation.x += (-mouseY - group.rotation.x) * 0.05;
-    
-    renderer.render(scene, camera);
-};
-
-window.addEventListener('resize', () => {
-    const w = container.clientWidth || window.innerWidth;
-    const h = container.clientHeight || window.innerHeight;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-});
-
-animate();
-})();
-</script>
-</div>
-<!-- STITCH_THREEJS_END:ANIMATION_1 -->
+<div class="ambient-backdrop" aria-hidden="true"></div>
 <!-- TopNavBar -->
 <nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-container-max rounded-full border border-white/10 bg-surface-variant/5 bg-surface/30 backdrop-blur-md shadow-[0_20px_40px_rgba(173,198,255,0.1)] flex justify-between items-center px-gutter py-3 z-50">
 <div class="font-label-caps text-label-caps tracking-widest text-primary">Mouad Gourita</div>
@@ -262,147 +234,7 @@ animate();
 <main class="relative z-10">
 <!-- Hero Section -->
 <section class="relative min-h-screen flex items-center justify-center pt-32 px-gutter overflow-hidden" id="hero">
-<!-- STITCH_SHADER_START:ANIMATION_2 class="absolute inset-0 w-full h-full opacity-60" -->
-<div class="absolute inset-0 w-full h-full opacity-60" style="display:block;">
-<canvas id="shader-canvas-ANIMATION_2" style="display:block;width:100%;height:100%"></canvas>
-<script>
-(function() {
-  const canvas = document.getElementById('shader-canvas-ANIMATION_2');
-
-  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
-  // This fires on initial layout and whenever the element is resized.
-  function syncSize() {
-    const w = canvas.clientWidth  || 1280;
-    const h = canvas.clientHeight || 720;
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width  = w;
-      canvas.height = h;
-    }
-  }
-  if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(syncSize).observe(canvas);
-  }
-  syncSize();
-
-  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-  if (!gl) return;
-  const vs = `attribute vec2 a_position;
-varying vec2 v_texCoord;
-void main() {
-  v_texCoord = a_position * 0.5 + 0.5;
-  gl_Position = vec4(a_position, 0.0, 1.0);
-}`;
-  const fs = `precision highp float;
-uniform float u_time;
-uniform vec2 u_resolution;
-uniform vec2 u_mouse;
-varying vec2 v_texCoord;
-
-// Simplex noise helper
-vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
-
-float snoise(vec2 v){
-  const vec4 C = vec4(0.211324865405187, 0.366025403784439,
-           -0.577350269189626, 0.024390243902439);
-  vec2 i  = floor(v + dot(v, C.yy) );
-  vec2 x0 = v -   i + dot(i, C.xx);
-  vec2 i1;
-  i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-  vec4 x12 = x0.xyxy + C.xxzz;
-  x12.xy -= i1;
-  i = mod(i, 289.0);
-  vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 ))
-  + i.x + vec3(0.0, i1.x, 1.0 ));
-  vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy),
-    dot(x12.zw,x12.zw)), 0.0);
-  m = m*m ;
-  m = m*m ;
-  vec3 x = 2.0 * fract(p * C.www) - 1.0;
-  vec3 h = abs(x) - 0.5;
-  vec3 ox = floor(x + 0.5);
-  vec3 a0 = x - ox;
-  m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
-  vec3 g;
-  g.x  = a0.x  * x0.x  + h.x  * x0.y;
-  g.yz = a0.yz * x12.xz + h.yz * x12.yw;
-  return 130.0 * dot(m, g);
-}
-
-void main() {
-    vec2 uv = v_texCoord;
-    vec2 mouse = u_mouse / u_resolution;
-    
-    // Create animated flows
-    float n1 = snoise(uv * 2.0 + u_time * 0.05 + mouse * 0.2);
-    float n2 = snoise(uv * 4.0 - u_time * 0.08);
-    float n3 = snoise(uv * 1.5 + u_time * 0.1);
-    
-    // Deep slate background
-    vec3 color = vec3(0.07, 0.07, 0.08);
-    
-    // Layered gradients (Primary: #adc6ff, Secondary: #d0bcff, Tertiary: #4cd7f6)
-    vec3 primary = vec3(0.678, 0.776, 1.0);
-    vec3 secondary = vec3(0.816, 0.737, 1.0);
-    vec3 tertiary = vec3(0.298, 0.843, 0.965);
-    
-    color = mix(color, primary, max(0.0, n1 * 0.12));
-    color = mix(color, secondary, max(0.0, n2 * 0.08));
-    color = mix(color, tertiary, max(0.0, n3 * 0.06));
-    
-    // Vignette
-    float d = distance(uv, vec2(0.5));
-    color *= smoothstep(1.2, 0.4, d);
-    
-    gl_FragColor = vec4(color, 1.0);
-}`;
-  function cs(type, src) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return s;
-  }
-  const prog = gl.createProgram();
-  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
-  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
-  gl.linkProgram(prog);
-  gl.useProgram(prog);
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-  const pos = gl.getAttribLocation(prog, 'a_position');
-  gl.enableVertexAttribArray(pos);
-  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
-  const uTime = gl.getUniformLocation(prog, 'u_time');
-  const uRes = gl.getUniformLocation(prog, 'u_resolution');
-  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
-
-  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
-  // Shaders that need normalized coords should use: u_mouse / u_resolution.
-  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
-  window.addEventListener('mousemove', (event) => {
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width && rect.height) {
-      const nx = (event.clientX - rect.left) / rect.width;
-      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
-      mouse.x = nx * canvas.width;
-      mouse.y = ny * canvas.height;
-    }
-  });
-
-  function render(t) {
-    if (typeof ResizeObserver === 'undefined') syncSize();
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    if (uTime) gl.uniform1f(uTime, t * 0.001);
-    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
-    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    requestAnimationFrame(render);
-  }
-  render(0);
-})();
-</script>
-</div>
-<!-- STITCH_SHADER_END:ANIMATION_2 -->
+<div class="hero-ambient absolute inset-0 opacity-90" aria-hidden="true"></div>
 <div class="relative z-20 text-center reveal">
 <span class="font-label-caps text-label-caps text-tertiary mb-4 block tracking-[0.2em]">AVAILABLE FOR COLLABORATION</span>
 <h1 class="font-display-lg text-display-lg md:text-[96px] text-primary mb-6 drop-shadow-[0_0_30px_rgba(173,198,255,0.2)]">
