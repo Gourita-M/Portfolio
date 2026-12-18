@@ -292,10 +292,10 @@
 <span class="material-symbols-outlined text-tertiary text-4xl mb-4">terminal</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">FRONTEND</h3>
 <ul class="font-code-sm text-code-sm text-on-surface-variant space-y-2">
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> React</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> TypeScript</li>
 <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> JavaScript / HTML / CSS</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Tailwind / Vue / Bootstrap</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> React</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Vue / Blade</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Tailwind / Bootstrap</li>
 </ul>
 </div>
 <!-- Backend -->
@@ -303,10 +303,10 @@
 <span class="material-symbols-outlined text-secondary text-4xl mb-4">dns</span>
 <h3 class="font-label-caps text-label-caps text-primary mb-4">BACKEND</h3>
 <ul class="font-code-sm text-code-sm text-on-surface-variant space-y-2">
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Node.js / Express.js</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Java / Spring Boot</li>
 <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> PHP / Laravel</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Java</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> REST / GraphQL</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Node.js / Express.js</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> REST APIs / C</li>
 </ul>
 </div>
 <!-- DevOps -->
@@ -316,8 +316,8 @@
 <ul class="font-code-sm text-code-sm text-on-surface-variant space-y-2">
 <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Git / GitHub Actions</li>
 <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Docker / Linux</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Postman / Swagger</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> DevOps / AI integrations</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Spring Security / JWT</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> CI/CD / AI integrations</li>
 </ul>
 </div>
 <!-- Database -->
@@ -326,9 +326,9 @@
 <h3 class="font-label-caps text-label-caps text-primary mb-4">DATABASE</h3>
 <ul class="font-code-sm text-code-sm text-on-surface-variant space-y-2">
 <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span> PostgreSQL</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span> MongoDB</li>
 <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span> MySQL</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span> MongoDB / SQL</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span> SQL / JPA</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span> Hibernate / JDBC</li>
 </ul>
 </div>
 </div>
@@ -339,7 +339,7 @@
 <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-8 reveal">
 <div>
 <h2 class="font-headline-md text-headline-md text-primary mb-4">Projects &amp; Experiments</h2>
-<p class="font-body-base text-body-base text-on-surface-variant max-w-md">Browse all 48 public repositories, from full-stack apps and APIs to learning projects.</p>
+<p class="font-body-base text-body-base text-on-surface-variant max-w-md">Browse all 56 public repositories, from full-stack apps and APIs to learning projects.</p>
 </div>
 <a class="font-label-caps text-label-caps text-tertiary border-b border-tertiary hover:text-primary transition-colors" href="https://github.com/Gourita-M?tab=repositories" target="_blank" rel="noopener noreferrer">GITHUB ARCHIVE</a>
 </div>
@@ -393,9 +393,14 @@
             { name: "DiagnosticPro", language: "Java", description: "A healthcare web application for patient intake and clinical records, including patient registration and vital signs." },
             { name: "Docker-Project-Live-Coding", language: "Java", description: "A Java project from a live-coding exercise focused on Docker." },
             { name: "BarakaAnly---JDBC---Stream-API---Java-17-", language: "Java", description: "A Java 17 banking application for managing and analyzing transactions, with JDBC and MySQL." },
+            { name: "Carpooling-Platform", language: "Java", description: "A Spring Boot REST API for a multi-stop carpooling system, covering drivers, passengers, vehicles, trips, seat bookings, pricing, and trip lifecycle rules." },
+            { name: "Carpooling-Platform-API-Security", language: "Java", description: "A Spring Boot REST API for a multi-stop carpooling platform with planned Spring Security and BCrypt authentication and role-based access." },
+            { name: "Carpooling-Platform-API-Security-JWT", language: "Java", description: "A Spring Boot carpooling REST API with JWT security integration planned for multi-stop trips, reservations, PostgreSQL persistence, and role-based access." },
+            { name: "Carpooling-Platform-CI-CD", language: "Java", description: "A Spring Boot carpooling REST API with JWT authentication, role-based authorization, PostgreSQL persistence, unit tests, and payment and CI/CD work in progress." },
             { name: "SubTrack", language: "Java", description: "A Java project. Visit the repository to explore its source and implementation." },
             { name: "NexaBank", language: "Java", description: "A Java banking project. Visit the repository to explore its source and implementation." },
             { name: "Java-WarmUp", language: "Java", description: "Java fundamentals and practice exercises for building a foundation in Java programming." },
+            { name: "QR-Card", language: "HTML", description: "A responsive digital identity and QR landing page with a profile card, contact links, downloadable CV files, a save-contact action, and a mobile-friendly dark glass interface." },
             { name: "Portfolio", language: "HTML", description: "My personal portfolio website, presenting my background, skills, and projects.", demo: "https://portfolio-three-vert-91.vercel.app" },
             { name: "Gourita-M", language: "Repository", description: "My GitHub profile README, with an overview of my background, tech stack, and current interests." },
             { name: "Final-Project-LearnXChange-", language: "Blade", description: "A skill-learning and teaching platform with real-time chat, XP, badges, and certificates.", demo: "https://final-project-learn-x-change.vercel.app" },
@@ -419,6 +424,7 @@
             { name: "Zoo-Encyclopedia-Brief", language: "PHP", description: "A PHP project brief for a zoo encyclopedia." },
             { name: "Video-Downloader-Mini-Project-https-sawtchabab.com-", language: "Hack", description: "A mini project exploring a video-downloader concept." },
             { name: "Web-Masters-Mini-Project-", language: "Repository", description: "A collaborative website project built with three teammates." },
+            { name: "Will-You-", language: "Repository", description: "A GitHub repository. README content is currently unavailable through GitHub." },
             { name: "Brief-Crois-N-1", language: "JavaScript", description: "A JavaScript project brief. Visit the repository to explore its source and implementation." },
             { name: "swipe-card", language: "HTML", description: "A small HTML project exploring a swipe-card interface." },
             { name: "NL-Sprint2-Brief-1--BaZtami.", language: "JavaScript", description: "Baztami, a personal budget-tracker project." },
@@ -433,7 +439,27 @@
             { name: "Converting-SaS-Project-to-HTML-Page-Practis", language: "HTML", description: "A group learning project translating a C SaS project into an HTML, CSS, and JavaScript page." },
             { name: "Algorithms-Sort-and-Search", language: "C", description: "C implementations and practice for sorting and searching algorithms." },
             { name: "Mini-Project-SaS-2", language: "C", description: "A C programming practice project." },
-            { name: "Exercises", language: "C", description: "A collection of C programming exercises." }
+            { name: "Exercises", language: "C", description: "A collection of C programming exercises." },
+            { name: "ATM-Project-Practice-in-C", language: "C", description: "A C repository for practicing an ATM project. README content is currently unavailable through GitHub." },
+            { name: "Mixing-Codes-C-language", language: "C", description: "A C programming repository for combining and experimenting with multiple code examples." }
+        ];
+
+        const latestProjectOrder = [
+            "QR-Card", "Carpooling-Platform-CI-CD", "Carpooling-Platform-API-Security-JWT",
+            "Carpooling-Platform-API-Security", "Carpooling-Platform", "AtlasRH-V2-Test",
+            "Practic-Project", "AtlasRH", "WeGrow", "DiagnosticPro", "Docker-Project-Live-Coding",
+            "BarakaAnly---JDBC---Stream-API---Java-17-", "SubTrack", "NexaBank", "Java-WarmUp",
+            "Will-You-", "Portfolio", "Gourita-M", "Final-Project-LearnXChange-", "React.JS-Express.JS-Practice",
+            "AFCON-Morocco-2026-Brief", "La-Cosmetica-V2", "Cosmetica-Brief", "EVolt-API",
+            "Brief-Crois-EasyColoc", "YouCo_Done-V2", "Fin-SAS-Project", "Mini-Project-SaS",
+            "YouCo-Done-Brief-Laravel-", "Recipes-Ingredients-Brief", "NL-Coin-De-Para-Brief-3-", "MaBagnole-MVC",
+            "MaBagnole-V2", "ASSAD-V2", "MaBagnole-Brief", "ASSAD-Brief", "Zoo-Encyclopedia-Brief",
+            "Video-Downloader-Mini-Project-https-sawtchabab.com-", "Web-Masters-Mini-Project-", "Brief-Crois-N-1",
+            "swipe-card", "NL-Sprint2-Brief-1--BaZtami.", "NL-Coin-De-Para-Brief-3--",
+            "NL-Coin-De-Para-Brief-3-figma-file.", "NL-Coin-De-Para-Brief-3-figma-file", "NLCLINIQUE-V2-Brief",
+            "NLCLINIQUE-V2-Brief-Figma-File-", "skills-introduction-to-github", "My-Resume", "NLCLINIQUE-brif",
+            "Converting-SaS-Project-to-HTML-Page-Practis", "Mixing-Codes-C-language",
+            "ATM-Project-Practice-in-C", "Algorithms-Sort-and-Search", "Mini-Project-SaS-2", "Exercises"
         ];
 
         const projectGrid = document.getElementById("project-grid");
@@ -503,6 +529,14 @@
                 const matchesLanguage = !selectedLanguage || project.language === selectedLanguage;
                 return matchesQuery && matchesLanguage;
             });
+            if (!selectedLanguage) {
+                const latestIndex = new Map(latestProjectOrder.map((name, index) => [name, index]));
+                filteredProjects.sort((a, b) => {
+                    const aIndex = latestIndex.has(a.name) ? latestIndex.get(a.name) : latestProjectOrder.length;
+                    const bIndex = latestIndex.has(b.name) ? latestIndex.get(b.name) : latestProjectOrder.length;
+                    return aIndex - bIndex;
+                });
+            }
             const pageCount = Math.ceil(filteredProjects.length / projectsPerPage);
             currentProjectPage = Math.min(currentProjectPage, Math.max(pageCount, 1));
             const pageStart = (currentProjectPage - 1) * projectsPerPage;
