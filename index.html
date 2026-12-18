@@ -471,6 +471,22 @@
         const projectsPerPage = 6;
         let currentProjectPage = 1;
 
+        function projectImageFile(project) {
+            const baseName = project.name
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "");
+            const projectIndex = projects.indexOf(project);
+            const duplicateIndex = projects
+                .slice(0, projectIndex)
+                .filter(previousProject => previousProject.name
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, "-")
+                    .replace(/^-|-$/g, "") === baseName)
+                .length;
+            return `./project-images/${duplicateIndex ? `${baseName}-${duplicateIndex + 1}` : baseName}.svg`;
+        }
+
         [...new Set(projects.map(project => project.language))]
             .sort((a, b) => a.localeCompare(b))
             .forEach(language => {
@@ -482,7 +498,13 @@
 
         function createProjectCard(project) {
             const card = document.createElement("article");
-            card.className = "glass-card p-6 rounded-xl flex flex-col reveal transition-transform hover:-translate-y-1";
+            card.className = "glass-card p-6 rounded-xl overflow-hidden flex flex-col reveal transition-transform hover:-translate-y-1";
+
+            const image = document.createElement("img");
+            image.className = "-mt-6 -mx-6 mb-5 w-[calc(100%+3rem)] max-w-none aspect-video object-cover";
+            image.src = projectImageFile(project);
+            image.alt = `${project.name} project illustration`;
+            image.loading = "lazy";
 
             const language = document.createElement("span");
             language.className = "font-label-caps text-[10px] text-tertiary mb-4";
@@ -517,7 +539,7 @@
                 links.append(demoLink);
             }
 
-            card.append(language, title, description, links);
+            card.append(image, language, title, description, links);
             return card;
         }
 
